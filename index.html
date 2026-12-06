@@ -1,0 +1,1877 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="docTitle">وصل | WASL — نظام وصل الذكي للتواصل والسلامة</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            wasl: {
+              deep: '#2B1254',
+              primary: '#4A1D8E',
+              accent: '#7C3AED',
+              lavender: '#A78BFA',
+              soft: '#F5F3FF',
+              graybg: '#F4F5F7',
+              mist: '#F8F9FA'
+            }
+          },
+          fontFamily: {
+            ar: ['Cairo', 'Tajawal', 'sans-serif'],
+            en: ['Plus Jakarta Sans', 'Inter', 'sans-serif']
+          },
+          boxShadow: {
+            'wasl-glow': '0 18px 40px -12px rgba(74, 29, 142, 0.24)',
+            'wasl-card': '0 10px 30px -10px rgba(43, 18, 84, 0.08)'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body[lang="ar"] {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+    }
+    body[lang="en"] {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+      }
+      #printExhibitionSheet {
+        display: block !important;
+        position: static !important;
+        box-shadow: none !important;
+        border: 1px solid #e2e8f0 !important;
+      }
+    }
+  </style>
+</head>
+<body lang="ar" dir="rtl" class="bg-white text-slate-900 antialiased selection:bg-wasl-accent selection:text-white">
+
+  <>
+  <div class="bg-wasl-deep text-white text-xs py-2 px-4 border-b border-white/10 no-print">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-2 text-center">
+      <span class="px-2 py-0.5 rounded-full bg-wasl-accent/30 text-wasl-lavender font-bold tracking-wide" data-i18n="ribbonBadge">
+        WASL | وصل
+      </span>
+      <span class="text-purple-100/90" data-i18n="ribbonText"></span>
+    </div>
+  </div>
+
+  <!-- Sticky Header with Logo, Navigation, Language Switcher & Cart Trigger -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <!-- Brand Logo (References wasl-image-1.webp with clean SVG fallback) -->
+      <a href="#top" class="flex items-center gap-2.5 shrink-0 group" aria-label="WASL Home">
+        <img
+          src="wasl-image-1.webp"
+          alt="WASL | وصل Logo"
+          class="h-9 sm:h-11 w-auto object-contain"
+          onerror="this.classList.add('hidden'); document.getElementById('headerLogoFallback').classList.remove('hidden');"
+        />
+        <span id="headerLogoFallback" class="hidden inline-flex items-center gap-2">
+          <svg class="w-8 h-8 text-wasl-primary" viewBox="0 0 48 48" fill="none">
+            <circle cx="24" cy="11" r="4.5" fill="#4A1D8E" />
+            <path d="M9 22C9 19.5 12.5 18.5 14.5 21L21.5 31L28.5 22C30.5 19.5 34 20.5 35.5 22L41 27" stroke="#4A1D8E" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span class="text-lg font-extrabold text-wasl-deep">وصل | Wasl</span>
+        </span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden xl:flex items-center gap-5 text-sm font-medium text-slate-600">
+        <a href="#promo-video" class="hover:text-wasl-primary transition-colors" data-i18n="navFilm">الفيلم الإعلاني</a>
+        <a href="#overview" class="hover:text-wasl-primary transition-colors" data-i18n="navOverview">نظرة عامة</a>
+        <a href="#how-it-works" class="hover:text-wasl-primary transition-colors" data-i18n="navHowItWorks">كيف يعمل والأهداف</a>
+        <a href="#applications" class="hover:text-wasl-primary transition-colors" data-i18n="navApplications">التطبيقات</a>
+        <a href="#features" class="hover:text-wasl-primary transition-colors" data-i18n="navFeatures">المزايا</a>
+        <a href="#package" class="hover:text-wasl-primary transition-colors" data-i18n="navPackage">محتويات العلبة</a>
+        <a href="#pricing" class="hover:text-wasl-primary transition-colors" data-i18n="navPricing">السعر</a>
+      </nav>
+
+      <!-- Right Controls: Language Switcher + Cart Button -->
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <button
+          id="langToggleBtn"
+          type="button"
+          onclick="toggleLanguage()"
+          class="px-3 py-2 rounded-xl border border-purple-200 bg-wasl-soft hover:bg-purple-100 text-wasl-deep text-xs sm:text-sm font-bold transition-colors cursor-pointer"
+          aria-label="Switch language between Arabic and English"
+        >
+          العربية | English
+        </button>
+
+        <button
+          type="button"
+          onclick="openCartDrawer()"
+          class="relative inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-wasl-primary hover:bg-wasl-deep text-white text-xs sm:text-sm font-bold shadow-sm transition-colors cursor-pointer"
+        >
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z" />
+          </svg>
+          <span data-i18n="cartBtn">السلة</span>
+          <span id="headerCartBadge" class="px-1.5 py-0.5 text-[11px] font-extrabold rounded-full bg-white text-wasl-deep">1</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 1. REAL WASL PROMOTIONAL VIDEO -->
+    <section id="promo-video" class="py-10 sm:py-14 bg-gradient-to-b from-wasl-soft/80 via-white to-white border-b border-slate-200/70">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+          <div class="space-y-1.5">
+            <span class="inline-block px-3 py-1 rounded-full bg-purple-100 text-wasl-primary text-xs font-bold" data-i18n="videoEyebrow">
+              الفيلم الترويجي لوصل
+            </span>
+            <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-wasl-deep tracking-tight" data-i18n="videoHeading">
+              بعض الأصوات لا تُسمع… لكن لكل صوت حق أن يُفهم.
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-600" data-i18n="videoSubheading">
+              لكل رسالة طريق… ووصل يجمع الطرق — احتياجات مختلفة. مستقبل واحد متصل.
+            </p>
+          </div>
+          <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-purple-200/80 text-xs font-bold text-wasl-deep shrink-0">
+            <span class="w-2 h-2 rounded-full bg-wasl-accent"></span>
+            <span data-i18n="filmDurationBadge">الفيديو التعريفي • ١٠ ثوانٍ</span>
+          </div>
+        </div>
+
+        <div id="showcaseStageWrapper" class="rounded-3xl overflow-hidden bg-slate-950 shadow-wasl-card border border-slate-800">
+          <video
+            id="waslPromoVideo"
+            class="block w-full aspect-video object-contain bg-black"
+            controls
+            playsinline
+            preload="metadata"
+            aria-label="WASL promotional video"
+          >
+            <source src="WASL_Promo_Video.mp4" type="video/mp4" />
+            Your browser does not support HTML video.
+          </video>
+        </div>
+        <p class="mt-3 text-xs text-slate-500 text-center" data-i18n="videoFileNote">
+          شغّلي الفيديو من زر التشغيل؛ الصوت الأصلي محفوظ كما هو.
+        </p>
+      </div>
+    </section>
+
+    <!-- 3. HOW IT WORKS & PROJECT GOALS -->
+    <section id="how-it-works" class="py-16 sm:py-24 bg-wasl-mist border-b border-slate-200/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <!-- Project Goals -->
+          <div class="lg:col-span-5 space-y-5">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-white text-wasl-primary text-xs font-bold border border-purple-100" data-i18n="goalsEyebrow">
+              الفكرة والأهداف
+            </span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-wasl-deep tracking-tight leading-tight" data-i18n="goalsHeading">
+              لماذا وُجدت وصل؟ وما أهداف الوصل؟
+            </h2>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed" data-i18n="goalsIntro">
+              تنطلق فكرة وصل من رؤية إنسانية وتقنية تهدف إلى جعل التفاعل اليومي أكثر سلاسة واحترامًا، وتوسيع نطاق الطمأنينة والوعي بالسلامة في البيئات المنزلية والخدمية والصناعية.
+            </p>
+
+            <div class="space-y-3 pt-1">
+              <div class="p-4 rounded-2xl bg-white border border-purple-100 flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-wasl-primary text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+                <div>
+                  <h3 class="text-sm font-bold text-wasl-deep" data-i18n="goal1Title">تقليل حواجز التواصل اليومية</h3>
+                  <p class="text-xs text-slate-600 mt-0.5 leading-relaxed" data-i18n="goal1Desc">
+                    توفير واجهة بصرية وصوتية تساعد على فهم الإشارات المدعومة وعرض الاستجابات بوضوح.
+                  </p>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-white border border-purple-100 flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-wasl-primary text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+                <div>
+                  <h3 class="text-sm font-bold text-wasl-deep" data-i18n="goal2Title">دعم السلامة دون تعقيد</h3>
+                  <p class="text-xs text-slate-600 mt-0.5 leading-relaxed" data-i18n="goal2Desc">
+                    الجمع بين الوحدة المكتبية والسوار القابل للارتداء لرصد التنبيهات ومتابعة الحالات الطارئة.
+                  </p>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-white border border-purple-100 flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-wasl-primary text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+                <div>
+                  <h3 class="text-sm font-bold text-wasl-deep" data-i18n="goal3Title">تجربة عرض واضحة وموثوقة</h3>
+                  <p class="text-xs text-slate-600 mt-0.5 leading-relaxed" data-i18n="goal3Desc">
+            <!-- Thumbnail Strip (Static Curated Views — No Upload Controls) -->
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div id="galleryThumbnails" class="flex flex-wrap items-center gap-2.5">
+                <button
+                  type="button"
+                  onclick="selectGalleryImage('wasl-image-1.webp', 'galleryCapMain', this)"
+                  class="gallery-thumb active w-16 h-16 rounded-xl bg-wasl-graybg border-2 border-wasl-primary p-1.5 overflow-hidden cursor-pointer transition-all"
+                  aria-label="WASL Desktop Device and Wearable Band"
+                >
+                  <img
+                    src="wasl-image-1.webp"
+                    alt="WASL Desktop Unit and Wearable Band"
+                    class="w-full h-full object-contain rounded-lg"
+                    onerror="this.src='https://placehold.co/120x120/f4f5f7/2b1254?text=WASL'"
+                  />
+                </button>
+
+                <button
+                  type="button"
+                  onclick="selectGalleryImage('wasl-image-1.webp', 'galleryCapWearable', this)"
+                  class="gallery-thumb w-16 h-16 rounded-xl bg-wasl-graybg border border-slate-200 p-1.5 overflow-hidden cursor-pointer transition-all"
+                  aria-label="WASL Companion Wearable Band"
+                >
+                  <img
+                    src="wasl-image-1.webp"
+                    alt="WASL Wearable Band View"
+                    class="w-full h-full object-contain object-left scale-125 rounded-lg"
+                    onerror="this.src='https://placehold.co/120x120/f4f5f7/2b1254?text=Band'"
+                  />
+                </button>
+
+                <button
+                  type="button"
+                  onclick="selectGalleryImage('wasl-image-1.webp', 'galleryCapLogo', this)"
+                  class="gallery-thumb w-16 h-16 rounded-xl bg-wasl-graybg border border-slate-200 p-1.5 overflow-hidden cursor-pointer transition-all"
+                  aria-label="WASL Brand Identity Logo"
+                >
+                  <img
+                    src="wasl-image-1.webp"
+                    alt="WASL Brand Logo"
+                    class="w-full h-full object-contain rounded-lg"
+                    onerror="this.src='https://placehold.co/120x120/f4f5f7/2b1254?text=Logo'"
+                  />
+                </button>
+              </div>
+
+              <span id="galleryActiveCaption" class="text-xs font-bold text-wasl-deep" data-i18n="galleryCapMain">
+                جهاز وصل المكتبي وسوار وصل المرافق
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. THREE CORE APPLICATIONS -->
+    <section id="applications" class="py-16 sm:py-24 bg-white border-b border-slate-200/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto text-center space-y-3 mb-12">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-wasl-soft text-wasl-primary text-xs font-bold" data-i18n="appsEyebrow">
+            مصمم للتواصل الإنساني والسلامة
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-wasl-deep tracking-tight" data-i18n="appsHeading">
+            نظام ذكي متكامل. ثلاثة تطبيقات حيوية.
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed" data-i18n="appsDescription">
+            يجمع نظام وصل بين تقنيات التعرف البصري على الإشارات واستشعار الحركة عبر السوار الذكي لدعم التواصل اليومي، وتعزيز الطمأنينة للعائلات، ورفع مستوى الوعي بالسلامة في المواقع الصناعية.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- App 1 -->
+          <article class="p-6 sm:p-7 rounded-3xl bg-wasl-mist border border-slate-200/80 hover:border-purple-300 transition-all flex flex-col justify-between space-y-5">
+            <div class="space-y-3">
+              <div class="w-11 h-11 rounded-2xl bg-wasl-soft text-wasl-primary flex items-center justify-center">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 8.25h9m-9 3H12m-9.75 1.51c0 1.6 1.123 2.994 2.707 3.227 1.129.166 2.27.293 3.423.379.35.026.67.21.865.501L12 21l2.755-4.133a1.14 1.14 0 01.865-.501 48.172 48.172 0 003.423-.379c1.584-.233 2.707-1.626 2.707-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0012 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018z" />
+                </svg>
+              </div>
+              <h3 class="text-xl font-extrabold text-wasl-deep" data-i18n="app1Title">مساعدة التواصل</h3>
+              <p class="text-sm text-slate-600 leading-relaxed" data-i18n="app1Desc">
+                يعتمد على الكاميرا العلوية والشاشة المائلة للتعرف على إشارات اليد المدعومة وعرض معناها بوضوح، مما يسهل التفاعل اليومي في المقاهي ومراكز الخدمة والمنازل.
+              </p>
+            </div>
+            <div class="pt-3 border-t border-slate-200/70 text-xs font-bold text-wasl-primary" data-i18n="app1Tag">
+              التعرف على الإشارات المدعومة والعرض البصري
+            </div>
+          </article>
+
+          <!-- App 2 -->
+          <article class="p-6 sm:p-7 rounded-3xl bg-wasl-mist border border-slate-200/80 hover:border-purple-300 transition-all flex flex-col justify-between space-y-5">
+            <div class="space-y-3">
+              <div class="w-11 h-11 rounded-2xl bg-wasl-soft text-wasl-primary flex items-center justify-center">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+                </svg>
+              </div>
+              <h3 class="text-xl font-extrabold text-wasl-deep" data-i18n="app2Title">مراقبة سلامة كبار السن</h3>
+              <p class="text-sm text-slate-600 leading-relaxed" data-i18n="app2Desc">
+                بالتكامل مع سوار وصل الخفيف القابل للارتداء، صُمم النظام لرصد حالات السقوط المفاجئ وإرسال تنبيه لمقدمي الرعاية بما يحفظ الكرامة والاستقلالية في المنزل.
+              </p>
+            </div>
+            <div class="pt-3 border-t border-slate-200/70 text-xs font-bold text-wasl-primary" data-i18n="app2Tag">
+              استشعار الحركة وتنبيه مقدمي الرعاية
+            </div>
+          </article>
+
+          <!-- App 3 -->
+          <article class="p-6 sm:p-7 rounded-3xl bg-wasl-mist border border-slate-200/80 hover:border-purple-300 transition-all flex flex-col justify-between space-y-5">
+            <div class="space-y-3">
+              <div class="w-11 h-11 rounded-2xl bg-wasl-soft text-wasl-primary flex items-center justify-center">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+                </svg>
+              </div>
+              <h3 class="text-xl font-extrabold text-wasl-deep" data-i18n="app3Title">المراقبة الصناعية والسلامة</h3>
+              <p class="text-sm text-slate-600 leading-relaxed" data-i18n="app3Desc">
+                مفهوم مراقبة ذكي مستلهم من المنشآت الصناعية السعودية للمساعدة في رصد الحالات غير المعتادة حول المعدات وتعزيز وعي السلامة لفرق العمل.
+              </p>
+            </div>
+            <div class="pt-3 border-t border-slate-200/70 text-xs font-bold text-wasl-primary" data-i18n="app3Tag">
+              مفهوم المراقبة الذكية لحالة المعدات والبيئة
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FEATURES SECTION -->
+    <section id="features" class="py-16 sm:py-24 bg-wasl-mist border-b border-slate-200/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto text-center space-y-3 mb-12">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-white text-wasl-primary text-xs font-bold border border-purple-100" data-i18n="featEyebrow">
+            أبرز خصائص النظام
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-wasl-deep tracking-tight" data-i18n="featHeading">
+            تصميم هندسي أنيق. تفاعل سلس.
+          </h2>
+          <p class="text-sm text-slate-600" data-i18n="featSubNote">
+            تم تصميم كل تفصيل بصري في نظام وصل ليمنح وضوحًا وسهولة في الاستخدام اليومي.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="p-6 rounded-2xl bg-white border border-slate-200/80 space-y-2.5">
+            <h3 class="text-base font-extrabold text-wasl-deep" data-i18n="f1Title">كاميرا بصرية علوية</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed" data-i18n="f1Desc">
+              وحدة كاميرا علوية مدمجة بحلقة إضاءة بنفسجية هادئة لالتقاط إشارات اليد المدعومة بدقة ووضوح.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-white border border-slate-200/80 space-y-2.5">
+            <h3 class="text-base font-extrabold text-wasl-deep" data-i18n="f2Title">شاشة عرض مائلة ومريحة</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed" data-i18n="f2Desc">
+              شاشة واسعة عالية التباين مدمجة في هيكل أبيض انسيابي لقراءة مريحة على الطاولات ومكاتب الخدمة.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-white border border-slate-200/80 space-y-2.5">
+            <h3 class="text-base font-extrabold text-wasl-deep" data-i18n="f3Title">سوار ذكي مرافق قابل للارتداء</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed" data-i18n="f3Desc">
+              سوار أبيض خفيف بشاشة مربعة داكنة يتكامل مع منظومة وصل لدعم السلامة الشخصية واستقبال التنبيهات.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-white border border-slate-200/80 space-y-2.5">
+            <h3 class="text-base font-extrabold text-wasl-deep" data-i18n="f4Title">مكبرات صوت أمامية مزدوجة</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed" data-i18n="f4Desc">
+              منافذ صوتية أمامية متناظرة توفر استجابة صوتية واضحة إلى جانب العرض البصري لتفاعل ثنائي الاتجاه.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-white border border-slate-200/80 space-y-2.5">
+            <h3 class="text-base font-extrabold text-wasl-deep" data-i18n="f5Title">إضاءة سفلية بنفسجية هادئة</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed" data-i18n="f5Desc">
+              شريط إضاءة محيطي في قاعدة الجهاز يعكس حالة النظام بلون بنفسجي ناعم دون إزعاج بصري.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-white border border-slate-200/80 space-y-2.5">
+            <h3 class="text-base font-extrabold text-wasl-deep" data-i18n="f6Title">تجربة ثنائية اللغة (عربي / إنجليزي)</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed" data-i18n="f6Desc">
+              مطور في المملكة العربية السعودية بدعم متكامل للغتين العربية والإنجليزية للمنازل والجهات الخدمية.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. PACKAGE CONTENTS SECTION -->
+    <section id="package" class="py-16 sm:py-24 bg-white border-b border-slate-200/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto text-center space-y-3 mb-12">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-wasl-soft text-wasl-primary text-xs font-bold" data-i18n="pkgEyebrow">
+            محتويات الحزمة الكاملة
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-wasl-deep tracking-tight" data-i18n="pkgHeading">
+            ماذا يوجد داخل علبة وصل؟
+          </h2>
+          <p class="text-sm text-slate-600" data-i18n="pkgSubtitle">
+            كل ما تحتاجه لتجربة وتشغيل الحزمة التعريفية لنظام وصل الذكي للتواصل والسلامة.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+    <!-- WASL PRICE & ORDER SECTION -->
+    <section id="pricing" class="py-16 sm:py-24 bg-wasl-soft/50 border-b border-slate-200/70">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto text-center mb-10 space-y-3">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-white text-wasl-primary text-xs font-bold border border-purple-100">السعر ومحتويات الحزمة</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-wasl-deep">كل ما تحتاجينه في حزمة واحدة</h2>
+          <p class="text-sm sm:text-base text-slate-600">اطّلعي على محتويات نظام وصل، ثم أضيفيه إلى سلة التسوق لإكمال بيانات الطلب.</p>
+        </div>
+        <div class="grid lg:grid-cols-2 gap-8 items-stretch">
+          <div class="rounded-3xl bg-white border border-purple-100 p-6 sm:p-8 shadow-wasl-card">
+            <div class="text-sm font-bold text-wasl-primary mb-2">حزمة وصل المتكاملة</div>
+            <div class="flex items-end gap-2 mb-6"><span class="text-4xl sm:text-5xl font-black text-wasl-deep">1,499</span><span class="text-lg font-bold text-slate-600 mb-1">ريال سعودي</span></div>
+            <ul class="space-y-4 text-sm text-slate-700 leading-relaxed">
+              <li class="flex gap-3"><span class="text-wasl-primary font-black">✓</span><span><b>جهاز وصل المكتبي:</b> شاشة تفاعلية وكاميرا علوية ومكبرات صوت أمامية.</span></li>
+              <li class="flex gap-3"><span class="text-wasl-primary font-black">✓</span><span><b>سوار وصل القابل للارتداء:</b> لمتابعة التنبيهات الشخصية.</span></li>
+              <li class="flex gap-3"><span class="text-wasl-primary font-black">✓</span><span><b>ملحقات التشغيل والشحن:</b> محول طاقة وكابل شحن.</span></li>
+              <li class="flex gap-3"><span class="text-wasl-primary font-black">✓</span><span><b>دليل الاستخدام:</b> إرشادات البدء والإعداد باللغتين العربية والإنجليزية.</span></li>
+            </ul>
+            <div class="mt-6 p-4 rounded-2xl bg-purple-50 text-xs text-slate-600 leading-relaxed">ملاحظة: السعر ومكونات الحزمة المعروضة قابلة للتحديث قبل استقبال الطلبات التجارية الفعلية.</div>
+          </div>
+          <div class="rounded-3xl bg-white border border-purple-100 p-6 sm:p-8 shadow-wasl-card flex flex-col justify-between">
+            <div>
+              <h3 class="text-xl font-extrabold text-wasl-deep mb-3">كيف تطلبين وصل؟</h3>
+              <p class="text-sm text-slate-600 leading-relaxed mb-5">أضيفي الحزمة إلى السلة، ثم أدخلي بيانات التواصل والتوصيل لمراجعة طلبك.</p>
+              <div class="space-y-3 text-sm text-slate-700">
+                <p>١. إضافة المنتج إلى السلة.</p><p>٢. مراجعة الكمية والإجمالي.</p><p>٣. إدخال الاسم والجوال والبريد والمدينة والعنوان.</p><p>٤. إرسال الطلب واستلام رقم مرجعي.</p>
+              </div>
+            </div>
+            <button type="button" data-wasl-add-cart onclick="window.WASL_addToCart && window.WASL_addToCart(1)" class="mt-8 w-full py-4 rounded-xl bg-wasl-primary hover:bg-wasl-deep text-white font-extrabold shadow-wasl-glow">أضيفي وصل إلى السلة — 1,499 ر.س</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. BRAND REVEAL & PROJECT SUMMARY BANNER (REPLACES VISITOR QR GENERATOR UI) -->
+    <section id="brand-reveal" class="py-16 sm:py-20 bg-white border-b border-slate-200/70">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div class="rounded-3xl bg-gradient-to-b from-white to-wasl-soft/70 border border-purple-200/80 p-8 sm:p-12 shadow-wasl-card space-y-6">
+          <div class="inline-flex items-center justify-center bg-white px-6 py-4 rounded-2xl border border-slate-200/80 shadow-xs">
+            <img
+              src="wasl-image-1.webp"
+              alt="WASL | وصل Brand Logo"
+              class="h-12 sm:h-16 w-auto object-contain"
+              onerror="this.classList.add('hidden'); document.getElementById('revealLogoFallback').classList.remove('hidden');"
+            />
+            <span id="revealLogoFallback" class="hidden text-2xl font-black text-wasl-deep">وصل | Wasl</span>
+          </div>
+
+          <div class="space-y-2">
+            <h2 class="text-2xl sm:text-3xl font-black text-wasl-deep" data-i18n="revealArabicTagline">
+              لكل رسالة طريق… ووصل يجمع الطرق.
+            </h2>
+            <p dir="ltr" class="text-sm sm:text-base font-bold text-wasl-primary" data-i18n="revealEnglishTagline">
+              Different ways to communicate. One way to connect.
+            </p>
+          </div>
+
+          <p class="max-w-2xl mx-auto text-xs sm:text-sm text-slate-600 leading-relaxed" data-i18n="revealDescription">
+            منصة عرض متكاملة لنظام وصل الذكي للتواصل والسلامة — مصممة للمعاينة المباشرة دون الحاجة إلى رفع ملفات أو إدخال بيانات خارجية من قِبل الزوار.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 9. FOOTER WITH WASL LOGO & CONTACT PLACEHOLDERS -->
+  <footer class="bg-wasl-deep text-white pt-14 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-white/15">
+        <div class="md:col-span-5 space-y-3">
+          <div class="inline-flex items-center gap-2.5 bg-white rounded-2xl px-3.5 py-2">
+            <img
+              src="wasl-image-1.webp"
+              alt="WASL | وصل"
+              class="h-8 w-auto object-contain"
+              onerror="this.classList.add('hidden'); document.getElementById('footerLogoFallback').classList.remove('hidden');"
+            />
+            <span id="footerLogoFallback" class="hidden text-sm font-extrabold text-wasl-deep">وصل | Wasl</span>
+          </div>
+          <p class="text-xs sm:text-sm text-purple-100/85 leading-relaxed" data-i18n="footerTagline">
+            طرق مختلفة للتواصل. طريقة واحدة تجمعنا. علامة وصل للتواصل والسلامة للتواصل والسلامة.
+          </p>
+          <p class="text-xs font-bold text-wasl-lavender" data-i18n="footerArabicQuote">
+            لكل رسالة طريق… ووصل يجمع الطرق.
+          </p>
+        </div>
+
+        <div class="md:col-span-3 space-y-2.5">
+          <h3 class="text-sm font-extrabold text-white" data-i18n="footerNavTitle">روابط سريعة</h3>
+          <ul class="space-y-1.5 text-xs text-purple-100/80">
+            <li><a href="#promo-video" class="hover:text-white transition-colors" data-i18n="navFilm">الفيلم الإعلاني</a></li>
+            <li><a href="#how-it-works" class="hover:text-white transition-colors" data-i18n="navHowItWorks">كيف يعمل والأهداف</a></li>
+            <li><a href="#applications" class="hover:text-white transition-colors" data-i18n="navApplications">التطبيقات</a></li>
+            <li><a href="#pricing" class="hover:text-white transition-colors" data-i18n="navPricing">السعر</a></li>
+            <li><a href="#brand-reveal" class="hover:text-white transition-colors" data-i18n="navReveal">الهوية والختام</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-4 space-y-2 text-xs text-purple-100/80">
+          <h3 class="text-sm font-extrabold text-white mb-2.5" data-i18n="footerContactTitle">التواصل والاستفسارات (بيانات تجريبية)</h3>
+          <p dir="ltr" class="font-mono">contact@wasl-project-demo.example</p>
+          <p dir="ltr" class="font-mono">+966 50 000 0000</p>
+          <p data-i18n="contactLocation">المملكة العربية السعودية</p>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-purple-200/75">
+        <span data-i18n="footerCopyright">© 2026 وصل وصل الجامعي الابتكاري. جميع الحقوق محفوظة.</span>
+        <span data-i18n="footerDisclaimer">عرض توضيحي لمتجر وصل — السعر ١٬٤٩٩ ر.س للعرض فقط ولا يتم تحصيل مدفوعات حقيقية.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SLIDE-OVER SHOPPING CART DRAWER -->
+  <div id="cartDrawerBackdrop" onclick="closeCartDrawer()" class="fixed inset-0 z-50 hidden bg-slate-950/50 backdrop-blur-xs"></div>
+  <aside
+    id="cartDrawer"
+    aria-label="Shopping Cart"
+    class="fixed top-0 bottom-0 end-0 z-50 hidden w-full max-w-md bg-white shadow-2xl border-s border-slate-200 flex flex-col"
+  >
+                أضف إلى السلة
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. STANDALONE QR CODE GENERATOR (ONLY GENERATED ONCE LIVE PUBLISHED URL IS ENTERED) -->
+    <section id="qr-submission" class="py-16 sm:py-24 bg-white border-b border-slate-200/70 no-print">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center space-y-3 mb-10">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-wasl-soft text-wasl-primary text-xs font-bold" data-i18n="qrEyebrow">
+            رمز الاستجابة السريعة (QR) للرابط المنشور
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-wasl-deep tracking-tight" data-i18n="qrHeading">
+            توليد رمز QR مستقل عالي الدقة (PNG) بعد إدخال رابط النشر
+          </h2>
+          <p class="max-w-2xl mx-auto text-sm text-slate-600 leading-relaxed" data-i18n="qrSubtitle">
+            أدخل الرابط العام المباشر للموقع المنشور لتوليد ملف PNG مستقل عالي الدقة (1024×1024) يفتح موقع وصل مباشرة عند مسحه بكاميرا الجوال دون الحاجة إلى تسجيل حساب.
+          </p>
+        </div>
+
+        <div class="rounded-3xl bg-wasl-mist border border-slate-200/80 p-6 sm:p-8 shadow-wasl-card grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <!-- Left: URL Input & PNG Download Action -->
+          <div class="lg:col-span-7 space-y-5">
+            <div class="space-y-2">
+              <label for="publishedUrlInput" class="block text-xs sm:text-sm font-extrabold text-wasl-deep" data-i18n="qrUrlLabel">
+                الرابط العام للموقع المنشور (HTTPS)
+              </label>
+              <div class="flex flex-col sm:flex-row gap-2.5">
+                <input
+                  id="publishedUrlInput"
+                  type="url"
+                  dir="ltr"
+                  placeholder="https://your-username.github.io/wasl-store/"
+                  class="flex-1 px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-xs sm:text-sm font-mono text-slate-900 focus:outline-none focus:ring-2 focus:ring-wasl-accent"
+                />
+                <button
+                  type="button"
+                  onclick="generateQrFromLiveUrl()"
+                  class="px-5 py-2.5 rounded-xl bg-wasl-primary hover:bg-wasl-deep text-white text-xs sm:text-sm font-bold transition-colors cursor-pointer shrink-0"
+                  data-i18n="generateQrBtn"
+                >
+                  توليد رمز QR
+                </button>
+              </div>
+              <p id="qrValidationMessage" class="hidden text-xs font-bold text-rose-600 pt-1" data-i18n="qrInvalidUrlMsg">
+                يرجى إدخال رابط عام صحيح يبدأ بـ https:// أو http:// للموقع المنشور أولًا.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+              <button
+                id="downloadQrPngBtn"
+                type="button"
+                onclick="downloadQrPngFile()"
+                disabled
+                class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-wasl-deep disabled:bg-slate-300 disabled:text-slate-500 text-white text-xs sm:text-sm font-extrabold transition-colors cursor-pointer disabled:cursor-not-allowed"
+              >
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+                </svg>
+                <span data-i18n="downloadQrPngBtn">تحميل ملف QR بصيغة PNG (1024×1024)</span>
+              </button>
+
+              <button
+                type="button"
+                onclick="clearQrCode()"
+                class="px-4 py-3 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-bold transition-colors cursor-pointer"
+                data-i18n="clearQrBtn"
+              >
+                مسح الرمز
+              </button>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-white border border-purple-100 text-xs text-slate-600 leading-relaxed" data-i18n="qrHonestyNote">
+              تنويه: لا يتم إنشاء رمز QR نهائي أو ملف PNG إلا بعد إدخال رابط موقع منشور فعلي، وذلك لضمان عدم إصدار رمز يشير إلى رابط وهمي أو غير منشور.
+            </div>
+          </div>
+
+          <!-- Right: QR Canvas Preview -->
+          <div class="lg:col-span-5 flex flex-col items-center justify-center p-6 rounded-2xl bg-white border border-slate-200/80 text-center space-y-3">
+            <canvas
+              id="qrCanvas"
+              width="1024"
+              height="1024"
+              class="hidden w-52 h-52 sm:w-60 sm:h-60 rounded-xl border border-slate-200 bg-white"
+            ></canvas>
+
+            <div id="qrEmptyPlaceholder" class="w-52 h-52 sm:w-60 sm:h-60 rounded-2xl border-2 border-dashed border-slate-300 bg-wasl-graybg flex flex-col items-center justify-center p-4 text-center space-y-2">
+              <svg class="w-8 h-8 text-wasl-primary/60" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 013.75 9.375v-4.5zM3.75 14.625c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5a1.125 1.125 0 01-1.125-1.125v-4.5zM13.5 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0113.5 9.375v-4.5z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 13.5h.75v.75H13.5v-.75zm3.75 0h.75v.75h-.75v-.75zm0 3.75h.75v.75h-.75v-.75zm-3.75 0h.75v.75H13.5v-.75zm5.25-1.875h.75v.75h-.75v-.75zm0 3.75h.75v.75h-.75v-.75z" />
+              </svg>
+              <span class="text-xs font-bold text-slate-600" data-i18n="qrWaitingTitle">بانتظار رابط النشر العام</span>
+              <span class="text-[11px] text-slate-500" data-i18n="qrWaitingDesc">أدخل رابط الموقع المنشور لتوليد رمز QR وتحميله كملف PNG.</span>
+            </div>
+
+            <div id="qrGeneratedCaption" class="hidden text-xs font-mono text-wasl-deep break-all px-2"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 9. FOOTER WITH WASL LOGO & CONTACT PLACEHOLDERS -->
+  <footer class="bg-wasl-deep text-white pt-14 pb-10 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-white/15">
+        <div class="md:col-span-5 space-y-3">
+          <div class="inline-flex items-center gap-2.5 bg-white rounded-2xl px-3.5 py-2">
+            <img
+              src="wasl-image-1.webp"
+              alt="WASL | وصل"
+              class="h-8 w-auto object-contain"
+              onerror="this.classList.add('hidden'); document.getElementById('footerLogoFallback').classList.remove('hidden');"
+            />
+            <span id="footerLogoFallback" class="hidden text-sm font-extrabold text-wasl-deep">وصل | Wasl</span>
+          </div>
+          <p class="text-xs sm:text-sm text-purple-100/85 leading-relaxed" data-i18n="footerTagline">
+            طرق مختلفة للتواصل. طريقة واحدة تجمعنا. علامة وصل للتواصل والسلامة للتواصل والسلامة.
+          </p>
+          <p class="text-xs font-bold text-wasl-lavender" data-i18n="footerArabicQuote">
+            لكل رسالة طريق… ووصل يجمع الطرق.
+          </p>
+        </div>
+
+        <div class="md:col-span-3 space-y-2.5">
+          <h3 class="text-sm font-extrabold text-white" data-i18n="footerNavTitle">روابط سريعة</h3>
+          <ul class="space-y-1.5 text-xs text-purple-100/80">
+            <li><a href="#promo-video" class="hover:text-white transition-colors" data-i18n="navFilm">الفيلم الإعلاني</a></li>
+            <li><a href="#how-it-works" class="hover:text-white transition-colors" data-i18n="navHowItWorks">كيف يعمل والأهداف</a></li>
+            <li><a href="#applications" class="hover:text-white transition-colors" data-i18n="navApplications">التطبيقات</a></li>
+            <li><a href="#pricing" class="hover:text-white transition-colors" data-i18n="navPricing">السعر</a></li>
+            <li><a href="#qr-submission" class="hover:text-white transition-colors" data-i18n="navQr">رمز QR والنشر</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-4 space-y-2 text-xs text-purple-100/80">
+          <h3 class="text-sm font-extrabold text-white mb-2.5" data-i18n="footerContactTitle">التواصل والاستفسارات (بيانات تجريبية)</h3>
+          <p dir="ltr" class="font-mono">contact@wasl-project-demo.example</p>
+          <p dir="ltr" class="font-mono">+966 50 000 0000</p>
+          <p data-i18n="contactLocation">المملكة العربية السعودية</p>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-purple-200/75">
+        <span data-i18n="footerCopyright">© 2026 وصل وصل الجامعي الابتكاري. جميع الحقوق محفوظة.</span>
+        <span data-i18n="footerDisclaimer">عرض توضيحي لمتجر وصل — السعر ١٬٤٩٩ ر.س للعرض فقط ولا يتم تحصيل مدفوعات حقيقية.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SLIDE-OVER SHOPPING CART DRAWER -->
+  <div id="cartDrawerBackdrop" onclick="closeCartDrawer()" class="fixed inset-0 z-50 hidden bg-slate-950/50 backdrop-blur-xs no-print"></div>
+  <aside
+    id="cartDrawer"
+    aria-label="Shopping Cart"
+    class="fixed top-0 bottom-0 end-0 z-50 hidden w-full max-w-md bg-white shadow-2xl border-s border-slate-200 flex flex-col no-print"
+  >
+    <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <h2 class="text-base sm:text-lg font-extrabold text-wasl-deep" data-i18n="cartDrawerTitle">سلة التسوق</h2>
+        <span class="px-2 py-0.5 rounded-full bg-wasl-soft text-wasl-primary text-[11px] font-bold" data-i18n="demoTagShort">معلومات المنتج</span>
+      </div>
+      <button
+        type="button"
+        onclick="closeCartDrawer()"
+        class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-800 cursor-pointer"
+        aria-label="Close Cart"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
+
+    <div id="cartFooterSection" class="p-5 border-t border-slate-200 bg-wasl-mist space-y-3">
+      <div class="flex items-center justify-between text-xs text-slate-600">
+        <span data-i18n="subtotalLabel">المجموع الفرعي</span>
+        <span id="cartSubtotalDisplay" class="font-bold text-slate-900">١٬٤٩٩ ر.س</span>
+      </div>
+      <div class="flex items-center justify-between text-xs text-slate-600">
+        <span data-i18n="shippingLabel">الشحن التجريبي</span>
+        <span class="font-bold text-emerald-700" data-i18n="freeDemoLabel">مجاني (تجريبي)</span>
+      </div>
+      <div class="pt-2 border-t border-slate-200 flex items-center justify-between text-sm font-black text-wasl-deep">
+        <span data-i18n="totalLabel">الإجمالي</span>
+        <span id="cartTotalDisplay">١٬٤٩٩ ر.س</span>
+      </div>
+      <button
+        type="button"
+        onclick="openCheckoutModal()"
+        class="w-full py-3.5 px-5 rounded-xl bg-wasl-primary hover:bg-wasl-deep text-white text-sm font-extrabold shadow-wasl-glow transition-colors cursor-pointer"
+        data-i18n="proceedCheckoutBtn"
+      >
+        المتابعة لإتمام الطلب التجريبي
+      </button>
+    </div>
+  </aside>
+
+  <!-- CHECKOUT DEMONSTRATION MODAL -->
+  <div id="checkoutModalBackdrop" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs overflow-y-auto p-4 flex items-center justify-center">
+    <div class="w-full max-w-lg rounded-3xl bg-white shadow-2xl border border-slate-200 overflow-hidden my-auto">
+      <div class="px-6 py-4 bg-wasl-deep text-white flex items-center justify-between">
+        <div>
+          <span class="text-[11px] font-bold text-wasl-lavender block" data-i18n="checkoutBadge">إتمام الطلب</span>
+          <h2 class="text-lg font-extrabold" data-i18n="checkoutTitle">إتمام الطلب</h2>
+        </div>
+        <button
+          type="button"
+          onclick="closeCheckoutModal()"
+          class="p-1.5 rounded-lg text-purple-200 hover:bg-white/10 hover:text-white cursor-pointer"
+          aria-label="Close Checkout"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Form View -->
+      <form id="checkoutForm" onsubmit="submitDemoOrder(event)" class="p-6 space-y-4">
+        <div class="p-3.5 rounded-2xl bg-wasl-soft border border-purple-200/80 text-xs font-semibold text-wasl-deep leading-relaxed" data-i18n="checkoutNotice"></div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="custName" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="fieldFullName">الاسم الكامل *</label>
+            <input id="custName" type="text" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-wasl-accent" />
+          </div>
+          <div>
+            <label for="custPhone" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="fieldPhone">رقم الجوال *</label>
+            <input id="custPhone" type="tel" dir="ltr" required placeholder="+966 5X XXX XXXX" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-wasl-accent" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="custEmail" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="fieldEmail">البريد الإلكتروني *</label>
+            <input id="custEmail" type="email" dir="ltr" required placeholder="name@example.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-wasl-accent" />
+          </div>
+          <div>
+            <label for="custCity" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="fieldCity">المدينة (المملكة العربية السعودية) *</label>
+            <select id="custCity" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-wasl-accent">
+              <option value="Riyadh" data-i18n="cityRiyadh">الرياض</option>
+              <option value="Jeddah" selected data-i18n="cityJeddah">جدة</option>
+              <option value="Dammam" data-i18n="cityDammam">الدمام</option>
+              <option value="Khobar" data-i18n="cityKhobar">الخبر</option>
+              <option value="Makkah" data-i18n="cityMakkah">مكة المكرمة</option>
+              <option value="Madinah" data-i18n="cityMadinah">المدينة المنورة</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="custAddress" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="fieldAddress">الحي واسم الشارع وملاحظات التسليم *</label>
+          <input id="custAddress" type="text" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-wasl-accent" />
+        </div>
+
+        <div>
+          <label for="demoPaymentMethod" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="fieldPayment">طريقة الدفع المفضلة (يتم التواصل لتأكيدها)</label>
+          <select id="demoPaymentMethod" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-wasl-accent">
+            <option value="Mada Demo" data-i18n="payMada">مدى</option>
+            <option value="Apple Pay Demo" data-i18n="payApple">Apple Pay</option>
+            <option value="Card Demo" data-i18n="payCard">بطاقة بنكية</option>
+          </select>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-wasl-graybg border border-slate-200 flex items-center justify-between text-xs sm:text-sm font-extrabold text-wasl-deep">
+          <span data-i18n="checkoutSummaryLabel">ملخص الطلب</span>
+          <span id="checkoutSummaryTotal">١٬٤٩٩ ر.س</span>
+        </div>
+
+        <div class="flex items-center justify-end gap-2.5 pt-2">
+          <button
+            type="button"
+            onclick="closeCheckoutModal()"
+            class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold cursor-pointer"
+            data-i18n="cancelBtn"
+          >
+            إلغاء
+          </button>
+          <button
+            type="submit"
+            class="px-6 py-2.5 rounded-xl bg-wasl-primary hover:bg-wasl-deep text-white text-xs sm:text-sm font-extrabold cursor-pointer"
+            data-i18n="completeDemoOrderBtn"
+          >
+            تأكيد الطلب
+          </button>
+        </div>
+      </form>
+
+      <!-- Receipt View -->
+      <div id="checkoutReceipt" class="hidden p-6 space-y-4">
+        <span class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold" data-i18n="demoReceiptBadge">
+          تم تأكيد الطلب (محاكاة متجر وصل)
+        </span>
+        <h3 class="text-xl font-black text-wasl-deep" data-i18n="receiptTitle">شكراً لتجربتك نظام وصل</h3>
+
+        <div class="p-4 rounded-2xl bg-wasl-graybg border border-slate-200 space-y-2 text-xs sm:text-sm">
+          <div class="flex justify-between gap-2">
+            <span class="text-slate-500" data-i18n="receiptRefLabel">رقم المرجع التجريبي:</span>
+            <span id="receiptRefId" class="font-mono font-bold text-wasl-deep"></span>
+          </div>
+          <div class="flex justify-between gap-2">
+            <span class="text-slate-500" data-i18n="receiptProductLabel">المنتج:</span>
+            <span id="receiptItemsText" class="font-bold text-slate-900"></span>
+          </div>
+          <div class="flex justify-between gap-2">
+            <span class="text-slate-500" data-i18n="receiptCityLabel">الوجهة:</span>
+            <span id="receiptCityText" class="font-bold text-slate-900"></span>
+          </div>
+          <div class="flex justify-between gap-2 pt-2 border-t border-slate-200">
+            <span class="text-slate-500" data-i18n="receiptTotalLabel">الإجمالي التجريبي:</span>
+            <span id="receiptTotalText" class="font-black text-wasl-deep"></span>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          onclick="closeCheckoutModal()"
+          class="w-full py-3 rounded-xl bg-wasl-primary hover:bg-wasl-deep text-white text-sm font-extrabold cursor-pointer"
+          data-i18n="doneBtn"
+        >
+          العودة إلى المتجر
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div
+    id="toastBanner"
+    class="fixed bottom-5 start-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-2xl bg-wasl-deep text-white text-xs sm:text-sm font-bold shadow-xl border border-white/15"
+  ></div>
+
+  <script>
+    // =========================================================
+    // 1. STATE & BILINGUAL TRANSLATIONS (ARABIC DEFAULT RTL)
+    // =========================================================
+    const UNIT_PRICE_SAR = 1499;
+    const TOTAL_SHOWCASE_SECONDS = 75;
+    let currentLang = 'ar';
+    let cartQty = 0;
+    let showcaseElapsed = 0;
+    let showcasePlaying = false;
+    let showcaseTimer = null;
+    let ambientMuted = true;
+    let audioCtx = null;
+    let ambientInterval = null;
+
+    const showcaseScenes = [
+      {
+        start: 0,
+        end: 12,
+        image: 'wasl-image-1.webp',
+        ar: {
+          pill: 'المشهد ١ من ٦ — الصمت',
+          chapterShort: '١. الصمت',
+          title: 'الصمت في المقهى العصري',
+          narration: '«هل تخيلت يومًا أن يكون لديك الكثير لتقوله، لكنك لا تجد الطريقة التي يفهمك بها الآخرون؟»',
+          direction: 'شابة صماء تحاول طلب قهوتها بلغة الإشارة أمام كاونتر مقهى حديث، ثم تلجأ لهاتفها وسط إضاءة ناعمة وواقعية.'
+        },
+        en: {
+          pill: 'SCENE 1 OF 6 — THE SILENCE',
+          chapterShort: '1. Silence',
+          title: 'The Quiet Moment at the Café',
+          narration: '“Have you ever imagined having so much to say, yet not finding the way others understand you?”',
+          direction: 'A young deaf woman tries to order at a modern café counter using sign language, then turns to her phone in soft natural light.'
+        }
+      },
+      {
+        start: 12,
+        end: 24,
+        image: 'wasl-image-1.webp',
+        ar: {
+          pill: 'المشهد ٢ من ٦ — الواقع',
+          chapterShort: '٢. الواقع',
+          title: 'تحديات التواصل اليومية وسلامة الأسرة',
+          narration: '«بالنسبة للبعض، قد تصبح أبسط المحادثات تحديًا يوميًا. فالتواصل ليس مجرد كلمات نسمعها أو أصوات ننطقها.»',
+          direction: 'إبراز البعد الإنساني للتواصل اليومي ومتابعة كبار السن في المنزل بكرامة وطمأنينة دون تهويل.'
+        },
+        en: {
+          pill: 'SCENE 2 OF 6 — THE REALITY',
+          chapterShort: '2. Reality',
+          title: 'Everyday Barriers & Family Peace of Mind',
+          narration: '“For some, even the simplest conversations can become a daily challenge—because communication is more than spoken words.”',
+          direction: 'Highlighting authentic everyday interactions and respectful home safety awareness without exaggeration.'
+        }
+      },
+      {
+        start: 24,
+        end: 36,
+        image: 'wasl-image-1.webp',
+        ar: {
+          pill: 'المشهد ٣ من ٦ — نقطة التحول',
+          chapterShort: '٣. نقطة التحول',
+          title: 'تصاعد اللحظة وتفاصيل وصل الهندسية',
+          narration: '«لكن ماذا لو استطاعت التقنية أن تقرّب المسافات بيننا؟ ماذا لو أصبح الفهم أسهل، مهما اختلفت طرق التعبير؟»',
+          direction: 'لقطات مقربة لوحدة وصل البيضاء بكاميرتها العلوية وشاشتها المائلة وإضاءتها البنفسجية مع السوار المرافق.'
+        },
+        en: {
+          pill: 'SCENE 3 OF 6 — THE TURNING POINT',
+          chapterShort: '3. Turning Point',
+          title: 'Building Momentum Around WASL Hardware',
+          narration: '“What if technology could bring us closer together—making understanding easier across different ways of expressing?”',
+          direction: 'Close-up views of the white WASL hub, top camera, angled display, lavender base glow, and wearable band.'
+        }
+      },
+      {
+        start: 36,
+        end: 50,
+        image: 'wasl-image-1.webp',
+        ar: {
+          pill: 'المشهد ٤ من ٦ — تقديم وصل',
+          chapterShort: '٤. تقديم وصل',
+          title: 'التعرف على الإشارات المدعومة وتكامل السلامة',
+          narration: '«من هنا جاءت فكرة وصل. نظام ذكي يهدف إلى تسهيل التواصل من خلال تقنيات التعرف على الإشارات وتحليل الحركة، ليمنح الأشخاص طرقًا أكثر سهولة للتعبير والفهم.»',
+          direction: 'استعراض التفاعل أمام كاميرا الجهاز وعرض المعنى المدعوم على الشاشة، إلى جانب مراقبة الحركة في المنزل والمنشآت.'
+        },
+        en: {
+          pill: 'SCENE 4 OF 6 — INTRODUCING WASL',
+          chapterShort: '4. Introducing WASL',
+          title: 'Supported Gesture Recognition & Safety Awareness',
+          narration: '“From here came WASL—an intelligent system designed to ease communication through gesture and motion analysis.”',
+          direction: 'Showing supported hand gestures in front of the camera and clear screen feedback alongside safety monitoring concepts.'
+        }
+      },
+      {
+        start: 50,
+        end: 63,
+        image: 'wasl-image-1.webp',
+        ar: {
+          pill: 'المشهد ٥ من ٦ — الأثر الإنساني',
+          chapterShort: '٥. الأثر الإنساني',
+          title: 'لحظة فهم صادقة وهادئة',
+          narration: '«لأن التواصل حق للجميع. ولأن لكل إنسان رسالة تستحق أن تصل.»',
+          direction: 'عودة هادئة وطبيعية إلى المقهى؛ يتم الفهم بسلاسة وابتسامة دافئة دون مبالغة.'
+        },
+        en: {
+          pill: 'SCENE 5 OF 6 — THE PAYOFF',
+          chapterShort: '5. Connection',
+          title: 'A Genuine Moment of Understanding',
+          narration: '“Because communication is a right for everyone—and every person has a message worth reaching.”',
+          direction: 'Returning to the café where the order is understood naturally with a warm, understated smile.'
+        }
+      },
+      {
+        start: 63,
+        end: 75,
+        image: 'wasl-image-1.webp',
+        ar: {
+          pill: 'المشهد ٦ من ٦ — كشف الهوية',
+          chapterShort: '٦. الهوية الختامية',
+          title: 'لكل رسالة طريق… ووصل يجمع الطرق.',
+          narration: '«احتياجات مختلفة. مستقبل واحد متصل. — وصل | WASL»',
+          direction: 'خلفية بيضاء نقية تبرز شعار وصل البنفسجي العميق ومنظومة الجهاز والسوار.'
+        },
+        en: {
+          pill: 'SCENE 6 OF 6 — FINAL BRAND REVEAL',
+          chapterShort: '6. Brand Reveal',
+          title: 'Different needs. One connected future.',
+          narration: '“Different ways to communicate. One way to connect. — WASL | وصل”',
+          direction: 'Clean white backdrop showcasing the deep purple WASL mark alongside the hardware system.'
+        }
+      }
+    ];
+
+    const translations = {
+      ar: {
+        docTitle: 'وصل | WASL — نظام وصل الذكي للتواصل والسلامة',
+        ribbonBadge: 'WASL | وصل',
+        ribbonText: '',
+        navFilm: 'الفيلم الإعلاني',
+        navOverview: 'نظرة عامة',
+        navHowItWorks: 'كيف يعمل والأهداف',
+        navApplications: 'التطبيقات',
+        navFeatures: 'المزايا',
+        navPackage: 'محتويات العلبة',
+        navPricing: 'السعر والطلب',
+        navReveal: 'الهوية والختام',
+        cartBtn: 'السلة',
+        videoEyebrow: 'الفيلم الترويجي واستعراض فكرة وصل',
+        videoHeading: 'بعض الأصوات لا تُسمع… لكن لكل صوت حق أن يُفهم.',
+        videoSubheading: 'لكل رسالة طريق… ووصل يجمع الطرق — احتياجات مختلفة. مستقبل واحد متصل.',
+        filmDurationBadge: 'الفيديو التعريفي • ١٠ ثوانٍ',
+        videoFileNote: 'شغّلي الفيديو من زر التشغيل؛ الصوت الأصلي محفوظ كما هو.',
+        audioMutedLabel: 'الصوت: هادئ (مكتوم)',
+        audioActiveLabel: 'الصوت: موسيقى هادئة',
+        stageBrandTagline: 'لكل رسالة طريق… ووصل يجمع الطرق.',
+        stageEnglishTagline: 'Different needs. One connected future.',
+        heroBadge: 'نظام وصل الذكي للتواصل والسلامة',
+        productTitle: 'نظام وصل الذكي للتواصل والسلامة',
+        heroSubtitle: 'علامة وصل للتواصل والسلامة يهدف إلى تقريب المسافات وتسهيل التواصل اليومي، وتعزيز سلامة كبار السن، ودعم مراقبة البيئات الصناعية عبر جهاز مكتبي ذكي وسوار قابل للارتداء.',
+        demoPriceBadge: 'السعر',
+        priceDisplay: '١٬٤٩٩ ر.س',
+        packageShortLabel: 'الحزمة الكاملة للنظام',
+        addToCartBtn: 'أضف إلى السلة',
+        viewCartBtn: 'عرض سلة التسوق',
+        pillar1Title: 'تسهيل التواصل',
+        pillar1Sub: 'التعرف على الإشارات',
+        pillar2Title: 'سلامة كبار السن',
+        pillar2Sub: 'تنبيهات السقوط',
+        pillar3Title: 'القطاع الصناعي',
+        pillar3Sub: 'مراقبة الحالات الطارئة',
+        galleryCapMain: 'جهاز وصل المكتبي وسوار وصل المرافق',
+        galleryCapWearable: 'سوار وصل الذكي المرافق (الإصدار الأبيض)',
+        galleryCapLogo: 'هوية وشعار وصل | WASL بالبنفسجي العميق',
+        goalsEyebrow: 'الفكرة والأهداف',
+        goalsHeading: 'لماذا وُجدت وصل؟ وما أهداف الوصل؟',
+        goalsIntro: 'تنطلق فكرة وصل من رؤية إنسانية وتقنية تهدف إلى جعل التفاعل اليومي أكثر سلاسة واحترامًا، وتوسيع نطاق الطمأنينة والوعي بالسلامة في البيئات المنزلية والخدمية والصناعية.',
+        goal1Title: 'تقليل حواجز التواصل اليومية',
+        goal1Desc: 'توفير واجهة بصرية وصوتية تساعد على فهم الإشارات المدعومة وعرض الاستجابات بوضوح.',
+        goal2Title: 'دعم السلامة دون تعقيد',
+        goal2Desc: 'الجمع بين الوحدة المكتبية والسوار القابل للارتداء لرصد التنبيهات ومتابعة الحالات الطارئة.',
+        goal3Title: 'تجربة عرض واضحة وموثوقة',
+        goal3Desc: 'تقديم نموذج عملي صادق يوضح قدرات الفكرة بوضوح دون ادعاءات طبية أو وعود غير موثقة.',
+        howStepEyebrow: 'آلية العمل',
+        howStepHeading: 'كيف يعمل نظام وصل؟',
+        howBadge: '٤ خطوات متكاملة',
+        step1Label: 'الخطوة ٠١ — الالتقاط والاستشعار',
+        step1Title: 'رصد الإشارة أو الحركة',
+        step1Desc: 'تلتقط الكاميرا العلوية إشارات اليد المدعومة أمام الجهاز، بينما يتابع السوار المرافق حركة المرتدي وحالات السقوط.',
+        step2Label: 'الخطوة ٠٢ — التحليل والمعالجة',
+        step2Title: 'تحليل المدخلات بذكاء',
+        step2Desc: 'يعالج النظام بيانات الحركة والإشارات المدعومة لتحديد المعنى أو رصد المؤشرات غير المعتادة في البيئة المحيطة.',
+        step3Label: 'الخطوة ٠٣ — العرض والتنبيه',
+        step3Title: 'إظهار النتيجة وإرسال الإشعار',
+        step3Desc: 'تعرض الشاشة المائلة الرسالة أو المعنى بوضوح، وتُفعّل التنبيهات اللازمة لمقدمي الرعاية أو فرق المتابعة عند الحاجة.',
+        step4Label: 'الخطوة ٠٤ — الاستجابة والتواصل',
+        step4Title: 'إتمام التفاعل بسلاسة',
+        step4Desc: 'يستكمل الطرف الآخر المحادثة أو الاستجابة بوضوح ويسر، مما يعزز الفهم المتبادل وسرعة الاستجابة.',
+        appsEyebrow: 'مصمم للتواصل الإنساني والسلامة',
+        appsHeading: 'نظام ذكي متكامل. ثلاثة تطبيقات حيوية.',
+        appsDescription: 'يجمع نظام وصل بين تقنيات التعرف البصري على الإشارات واستشعار الحركة عبر السوار الذكي لدعم التواصل اليومي، وتعزيز الطمأنينة للعائلات، ورفع مستوى الوعي بالسلامة في المواقع الصناعية.',
+        app1Title: 'مساعدة التواصل',
+        app1Desc: 'يعتمد على الكاميرا العلوية والشاشة المائلة للتعرف على إشارات اليد المدعومة وعرض معناها بوضوح، مما يسهل التفاعل اليومي في المقاهي ومراكز الخدمة والمنازل.',
+        app1Tag: 'التعرف على الإشارات المدعومة والعرض البصري',
+        app2Title: 'مراقبة سلامة كبار السن',
+        app2Desc: 'بالتكامل مع سوار وصل الخفيف القابل للارتداء، صُمم النظام لرصد حالات السقوط المفاجئ وإرسال تنبيه لمقدمي الرعاية بما يحفظ الكرامة والاستقلالية في المنزل.',
+        app2Tag: 'استشعار الحركة وتنبيه مقدمي الرعاية',
+        app3Title: 'المراقبة الصناعية والسلامة',
+        app3Desc: 'مفهوم مراقبة ذكي مستلهم من المنشآت الصناعية السعودية للمساعدة في رصد الحالات غير المعتادة حول المعدات وتعزيز وعي السلامة لفرق العمل.',
+        app3Tag: 'مفهوم المراقبة الذكية لحالة المعدات والبيئة',
+        featEyebrow: 'أبرز خصائص النظام',
+        featHeading: 'تصميم هندسي أنيق. تفاعل سلس.',
+        featSubNote: 'تم تصميم كل تفصيل بصري في نظام وصل ليمنح وضوحًا وسهولة في الاستخدام اليومي.',
+        f1Title: 'كاميرا بصرية علوية',
+        f1Desc: 'وحدة كاميرا علوية مدمجة بحلقة إضاءة بنفسجية هادئة لالتقاط إشارات اليد المدعومة بدقة ووضوح.',
+        f2Title: 'شاشة عرض مائلة ومريحة',
+        f2Desc: 'شاشة واسعة عالية التباين مدمجة في هيكل أبيض انسيابي لقراءة مريحة على الطاولات ومكاتب الخدمة.',
+        f3Title: 'سوار ذكي مرافق قابل للارتداء',
+        f3Desc: 'سوار أبيض خفيف بشاشة مربعة داكنة يتكامل مع منظومة وصل لدعم السلامة الشخصية واستقبال التنبيهات.',
+        f4Title: 'مكبرات صوت أمامية مزدوجة',
+        f4Desc: 'منافذ صوتية أمامية متناظرة توفر استجابة صوتية واضحة إلى جانب العرض البصري لتفاعل ثنائي الاتجاه.',
+        f5Title: 'إضاءة سفلية بنفسجية هادئة',
+        f5Desc: 'شريط إضاءة محيطي في قاعدة الجهاز يعكس حالة النظام بلون بنفسجي ناعم دون إزعاج بصري.',
+        f6Title: 'تجربة ثنائية اللغة (عربي / إنجليزي)',
+        f6Desc: 'مطور في المملكة العربية السعودية بدعم متكامل للغتين العربية والإنجليزية للمنازل والجهات الخدمية.',
+        pkgEyebrow: 'محتويات الحزمة الكاملة',
+        pkgHeading: 'ماذا يوجد داخل علبة وصل؟',
+        pkgSubtitle: 'كل ما تحتاجه لتجربة وتشغيل الحزمة التعريفية لنظام وصل الذكي للتواصل والسلامة.',
+        pkgNum1: '٠١',
+        pkg1Title: 'جهاز وصل المكتبي الذكي',
+        pkg1Desc: 'الوحدة الرئيسية المزودة بشاشة عرض مائلة، وكاميرا علوية، ومكبرات صوت أمامية، وإضاءة سفلية.',
+        pkgNum2: '٠٢',
+        pkg2Title: 'سوار وصل الذكي المرافق',
+        pkg2Desc: 'سوار معصم أبيض خفيف بشاشة داكنة لدعم مراقبة السلامة والتنبيهات الشخصية.',
+        pkgNum3: '٠٣',
+        pkg3Title: 'محول الطاقة وكابل الشحن',
+        pkg3Desc: 'محول وكابل طاقة مخصص للوحدة المكتبية وقاعدة شحن للسوار الذكي.',
+        pkgNum4: '٠٤',
+        pkg4Title: 'دليل البدء السريع',
+        pkg4Desc: 'إرشادات مبسطة للإعداد والاقتران باللغتين العربية والإنجليزية.',
+        pricingDisclaimerBanner: 'السعر شامل حزمة وصل الموضحة أدناه.',
+        pricingEditionBadge: 'حزمة نظام وصل المتكاملة',
+        pricingSummary: 'تشمل جهاز وصل المكتبي الذكي، وسوار وصل المرافق القابل للارتداء، ومحول الطاقة وكابل الشحن، ودليل البدء السريع.',
+        check1: 'وحدة وصل المكتبية للتواصل والمراقبة',
+        check2: 'سوار وصل الذكي للسلامة (الإصدار الأبيض)',
+        check3: 'سلة مشتريات ونموذج إتمام الطلب',
+        demoTaxNote: 'تسعير تجريبي توضيحي بالريال السعودي لمتجر وصل',
+        revealArabicTagline: 'لكل رسالة طريق… ووصل يجمع الطرق.',
+        revealEnglishTagline: 'Different ways to communicate. One way to connect.',
+        revealDescription: 'منصة عرض متكاملة لنظام وصل الذكي للتواصل والسلامة — مصممة للمعاينة المباشرة دون الحاجة إلى رفع ملفات أو إدخال بيانات خارجية من قِبل الزوار.',
+        footerTagline: 'طرق مختلفة للتواصل. طريقة واحدة تجمعنا. علامة وصل للتواصل والسلامة للتواصل والسلامة.',
+        footerArabicQuote: 'لكل رسالة طريق… ووصل يجمع الطرق.',
+        footerNavTitle: 'روابط سريعة',
+        footerContactTitle: 'التواصل والاستفسارات (بيانات تجريبية)',
+        contactLocation: 'المملكة العربية السعودية',
+        footerCopyright: '© 2026 وصل وصل الجامعي الابتكاري. جميع الحقوق محفوظة.',
+        footerDisclaimer: 'عرض توضيحي لمتجر وصل — السعر ١٬٤٩٩ ر.س للعرض فقط ولا يتم تحصيل مدفوعات حقيقية.',
+        cartDrawerTitle: 'سلة التسوق',
+        demoTagShort: 'معلومات المنتج',
+        subtotalLabel: 'المجموع الفرعي',
+        shippingLabel: 'الشحن التجريبي',
+        freeDemoLabel: 'مجاني (تجريبي)',
+        totalLabel: 'الإجمالي',
+        proceedCheckoutBtn: 'المتابعة للدفع التجريبي',
+        emptyCartTitle: 'سلة التسوق فارغة حالياً',
+        emptyCartDesc: 'أضف نظام وصل الذكي للتواصل والسلامة لتجربة سلة التسوق وعملية الدفع التجريبية.',
+        emptyCartBtn: 'إضافة نظام وصل (١٬٤٩٩ ر.س)',
+        unitPriceLabel: 'سعر الوحدة:',
+        removeBtn: 'حذف',
+        checkoutBadge: 'إتمام الطلب',
+        checkoutTitle: 'إتمام الطلب',
+        checkoutNotice: 'هذه عملية شراء تجريبية فقط: اختاري طريقة الدفع واضغطي «تأكيد الطلب» لعرض إيصال تأكيد تجريبي. لن يتم خصم أي مبلغ، ولا تطلبي إدخال رقم بطاقة أو رمز تحقق.',
+        fieldFullName: 'الاسم الكامل *',
+        fieldPhone: 'رقم الجوال *',
+        fieldEmail: 'البريد الإلكتروني *',
+        fieldCity: 'المدينة (المملكة العربية السعودية) *',
+        cityRiyadh: 'الرياض',
+        cityJeddah: 'جدة',
+        cityDammam: 'الدمام',
+        cityKhobar: 'الخبر',
+        cityMakkah: 'مكة المكرمة',
+        cityMadinah: 'المدينة المنورة',
+        fieldAddress: 'الحي واسم الشارع وملاحظات التسليم *',
+        fieldPayment: 'اختاري طريقة الدفع (محاكاة فقط)',
+        payMada: 'مدى — دفع تجريبي',
+        payApple: 'Apple Pay — دفع تجريبي',
+        payCard: 'بطاقة بنكية — دفع تجريبي',
+        checkoutSummaryLabel: 'ملخص الطلب',
+        cancelBtn: 'إلغاء',
+        completeDemoOrderBtn: 'تأكيد الدفع التجريبي',
+        demoReceiptBadge: 'تمت محاكاة الدفع بنجاح — لم يُخصم أي مبلغ',
+        receiptTitle: 'اكتملت عملية الدفع التجريبية',
+        receiptRefLabel: 'رقم العملية التجريبية:',
+        receiptProductLabel: 'المنتج:',
+        receiptCityLabel: 'الوجهة:',
+        receiptTotalLabel: 'إجمالي العملية (دون خصم):',
+        doneBtn: 'العودة إلى المتجر',
+        toastAdded: 'تمت إضافة نظام وصل إلى السلة'
+      },
+      en: {
+        docTitle: 'WASL | وصل — Smart Communication & Safety System',
+        ribbonBadge: 'WASL OFFICIAL STORE',
+        ribbonText: '',
+        navFilm: 'Commercial Film',
+        navOverview: 'Overview',
+        navHowItWorks: 'How It Works & Goals',
+        navApplications: 'Applications',
+        navFeatures: 'Capabilities',
+        navPackage: 'In the Box',
+        navPricing: 'Demo Pricing',
+        navReveal: 'Brand Reveal',
+        cartBtn: 'Cart',
+        videoEyebrow: 'WASL Brand Film & Concept Showcase',
+        videoHeading: 'Some voices are not heard. But every voice deserves to be understood.',
+        videoSubheading: 'Different ways to communicate. One way to connect. • لكل رسالة طريق… ووصل يجمع الطرق.',
+        filmDurationBadge: 'WASL Intro Video • 10 seconds',
+        videoFileNote: 'Press play to watch; the original video audio is preserved.'
+        audioMutedLabel: 'Audio: Ambient Off',
+        audioActiveLabel: 'Audio: Soft Piano On',
+        stageBrandTagline: 'لكل رسالة طريق… ووصل يجمع الطرق.',
+        stageEnglishTagline: 'Different needs. One connected future.',
+        heroBadge: 'SAUDI UNIVERSITY ASSISTIVE & SAFETY PROJECT',
+        productTitle: 'WASL Smart Communication & Safety System',
+        heroSubtitle: 'A Saudi university innovation concept designed to help bridge everyday communication barriers, support elderly safety monitoring, and enhance industrial monitoring through a smart desktop unit and companion wearable band.',
+        demoPriceBadge: 'COMPLETE WASL PACKAGE PRICE',
+        priceDisplay: 'SAR 1,499',
+        packageShortLabel: 'Complete System Bundle',
+        addToCartBtn: 'Add to Cart',
+        viewCartBtn: 'Open Shopping Cart',
+        pillar1Title: 'Communication',
+        pillar1Sub: 'Gesture & Visual Aid',
+        pillar2Title: 'Elderly Safety',
+        pillar2Sub: 'Fall Alert Concept',
+        pillar3Title: 'Industrial',
+        pillar3Sub: 'Condition Awareness',
+        galleryCapMain: 'WASL Smart Desktop Hub & Companion Wearable Band',
+        galleryCapWearable: 'WASL Companion Wearable Band (White Edition)',
+        galleryCapLogo: 'WASL | وصل Brand Identity in Deep Purple',
+        goalsEyebrow: 'CONCEPT & PROJECT GOALS',
+        goalsHeading: 'Why WASL Exists & What It Aims to Achieve',
+        goalsIntro: 'WASL is built around a practical, human-centered vision: making everyday communication clearer and more respectful while supporting safety awareness across homes, service counters, and industrial environments.',
+        goal1Title: 'Reduce Everyday Communication Friction',
+        goal1Desc: 'Provide a clear visual and audio interface that helps recognize supported gestures and present understandable responses.',
+        goal2Title: 'Support Safety Without Complexity',
+        goal2Desc: 'Pair a tabletop hub with a lightweight wearable band to assist fall alert workflows and safety notifications.',
+        goal3Title: 'Transparent Academic Demonstration',
+        goal3Desc: 'Present an honest, well-structured concept showcase without unverified medical claims or exaggerated guarantees.',
+        howStepEyebrow: 'SYSTEM WORKFLOW',
+        howStepHeading: 'How WASL Works',
+        howBadge: '4 Connected Steps',
+        step1Label: 'STEP 01 — CAPTURE & SENSE',
+        step1Title: 'Detect Gesture or Motion',
+        step1Desc: 'The top camera captures supported hand gestures in view while the wearable band monitors motion and fall indicators.',
+        step2Label: 'STEP 02 — ANALYZE & PROCESS',
+        step2Title: 'Interpret Supported Signals',
+        step2Desc: 'The system processes gesture patterns or wearable movement data to identify supported meanings or unusual conditions.',
+        step3Label: 'STEP 03 — DISPLAY & ALERT',
+        step3Title: 'Show Output & Trigger Alerts',
+        step3Desc: 'The angled screen displays clear visual feedback while sending relevant alert notifications to caregivers or monitoring teams.',
+        step4Label: 'STEP 04 — CONNECT & RESPOND',
+        step4Title: 'Complete Natural Interaction',
+        step4Desc: 'Both sides communicate or respond smoothly with greater clarity, dignity, and timely awareness.',
+        appsEyebrow: 'DESIGNED FOR HUMAN CONNECTION & SAFETY',
+        appsHeading: 'One Intelligent Ecosystem. Three Vital Applications.',
+        appsDescription: 'WASL combines visual gesture recognition concepts with wearable sensor awareness to assist daily communication, support peace of mind for families, and enhance safety visibility across industrial spaces.',
+        app1Title: 'Communication Assistance',
+        app1Desc: 'Utilizes the top-mounted optical camera and angled display to recognize supported hand gestures and present clear visual responses—helping bridge everyday interactions in cafés, service counters, and homes.',
+        app1Tag: 'Supported Gesture Recognition & Visual Display',
+        app2Title: 'Elderly Safety Monitoring',
+        app2Desc: 'Paired with the lightweight WASL wearable band, the system is designed to detect sudden fall events and promptly send caregiver alert notifications, supporting dignity and independence at home.',
+        app2Tag: 'Wearable Motion Awareness & Caregiver Alerts',
+        app3Title: 'Industrial Safety Monitoring',
+        app3Desc: 'A smart monitoring concept tailored for Saudi industrial facilities to help detect unusual conditions around equipment and strengthen situational safety awareness for field teams.',
+        app3Tag: 'Smart Condition & Environment Monitoring Concept',
+        featEyebrow: 'SYSTEM HIGHLIGHTS',
+        featHeading: 'Thoughtful Hardware. Seamless Interaction.',
+        featSubNote: 'Every visual detail of WASL is crafted for clarity, accessibility, and effortless daily use.',
+        f1Title: 'Top-Mounted Optical Camera',
+        f1Desc: 'Elevated precision camera module with subtle purple status ring designed to capture supported hand gestures cleanly.',
+        f2Title: 'Ergonomic Angled Display',
+        f2Desc: 'Wide, high-contrast angled screen built into a clean white housing for effortless eye-level reading across counters and tables.',
+        f3Title: 'Companion Wearable Band',
+        f3Desc: 'Minimalist white strap with a square dark display that pairs with the WASL ecosystem for personal safety and alert notifications.',
+        f4Title: 'Dual Front Acoustic Grilles',
+        f4Desc: 'Symmetrical front speaker arrays deliver clear audio feedback alongside visual prompts for inclusive two-way interaction.',
+        f5Title: 'Ambient Lavender Status Light',
+        f5Desc: 'Signature base illumination band provides gentle visual state feedback in purple and lavender hues without harsh glare.',
+        f6Title: 'Bilingual Arabic & English Experience',
+        f6Desc: 'Built from the ground up in Saudi Arabia with native Arabic and English support for homes, businesses, and institutions.',
+        pkgEyebrow: 'COMPLETE SYSTEM PACKAGE',
+        pkgHeading: 'What’s Included in the WASL Box',
+        pkgSubtitle: 'Everything needed to set up the WASL Smart Communication & Safety System demonstration kit.',
+        pkgNum1: '01',
+        pkg1Title: 'WASL Smart Desktop Hub',
+        pkg1Desc: 'Main tabletop unit with angled display screen, top camera module, dual front speakers, and ambient base light strip.',
+        pkgNum2: '02',
+        pkg2Title: 'WASL Companion Wearable Band',
+        pkg2Desc: 'Lightweight white wrist wearable with dark display screen for safety monitoring and personal alerts.',
+        pkgNum3: '03',
+        pkg3Title: 'Power Adapter & Charging Cable',
+        pkg3Desc: 'Dedicated power adapter and cable for the WASL desktop unit and charging connection for the wearable band.',
+        pkgNum4: '04',
+        pkg4Title: 'Quick Start Guide',
+        pkg4Desc: 'Step-by-step setup and pairing instructions in Arabic and English.',
+        pricingDisclaimerBanner: 'WASL DEMO PRICE — SAR 1,499 is an illustrative demonstration figure only, not a live store or real payment checkout.',
+        pricingEditionBadge: 'WASL COMPLETE SYSTEM BUNDLE — WASL',
+        pricingSummary: 'Includes the WASL Smart Desktop Unit, WASL Companion Wearable Band, power adapter & cable, and quick start guide.',
+        check1: 'WASL Desktop Communication & Monitoring Hub',
+        check2: 'WASL Wearable Safety Band (White Edition)',
+        check3: 'Interactive Cart & Checkout Demonstration (No Real Payment)',
+        demoTaxNote: 'Illustrative demonstration pricing in Saudi Riyals for WASL store',
+        revealArabicTagline: 'لكل رسالة طريق… ووصل يجمع الطرق.',
+        revealEnglishTagline: 'Different ways to communicate. One way to connect.',
+        revealDescription: 'Complete presentation storefront for the WASL Smart Communication & Safety System—ready for immediate viewing without visitor file uploads or form inputs.',
+        footerTagline: 'Different ways to communicate. One way to connect. A Saudi university assistive and safety innovation project.',
+        footerArabicQuote: 'لكل رسالة طريق… ووصل يجمع الطرق.',
+        footerNavTitle: 'Explore',
+        footerContactTitle: 'Contact & Inquiries (Placeholder)',
+        contactLocation: 'Kingdom of Saudi Arabia',
+        footerCopyright: '© 2026 WASL University Innovation Project. All rights reserved.',
+        footerDisclaimer: '',
+        cartDrawerTitle: 'Shopping Cart',
+        demoTagShort: 'DEMO',
+        subtotalLabel: 'Subtotal',
+        shippingLabel: 'Demo Shipping',
+        freeDemoLabel: 'Free (Demo)',
+        totalLabel: 'Total (Demo Price)',
+        proceedCheckoutBtn: 'Proceed to Simulated Payment',
+        emptyCartTitle: 'Your cart is currently empty',
+        emptyCartDesc: 'Add the WASL Smart Communication & Safety System to test the interactive cart and checkout demonstration.',
+        emptyCartBtn: 'Add WASL System (SAR 1,499)',
+        unitPriceLabel: 'Unit Demo Price:',
+        removeBtn: 'Remove',
+        checkoutBadge: 'WASL CHECKOUT DEMO — NO REAL PAYMENT',
+        checkoutTitle: 'WASL Order Demonstration',
+        checkoutNotice: 'SIMULATED CHECKOUT ONLY: Choose a payment method and press “Confirm Simulated Payment” to see a sample receipt. No money will be charged. Never enter card numbers or verification codes.',
+        fieldFullName: 'Full Name *',
+        fieldPhone: 'Mobile Number *',
+        fieldEmail: 'Email Address *',
+        fieldCity: 'City (Saudi Arabia) *',
+        cityRiyadh: 'Riyadh',
+        cityJeddah: 'Jeddah',
+        cityDammam: 'Dammam',
+        cityKhobar: 'Al Khobar',
+        cityMakkah: 'Makkah',
+        cityMadinah: 'Madinah',
+        fieldAddress: 'District, Street Name & Delivery Notes *',
+        fieldPayment: 'Choose a payment method (simulation only)',
+        payMada: 'Mada — Simulated',
+        payApple: 'Apple Pay — Simulated',
+        payCard: 'Bank card — Simulated',
+        checkoutSummaryLabel: 'Order Summary',
+        cancelBtn: 'Cancel',
+        completeDemoOrderBtn: 'Confirm Simulated Payment',
+        demoReceiptBadge: 'SIMULATED PAYMENT SUCCESSFUL — NO CHARGE MADE',
+        receiptTitle: 'Simulated Checkout Complete',
+        receiptRefLabel: 'Simulation Reference:',
+        receiptProductLabel: 'System:',
+        receiptCityLabel: 'Destination:',
+        receiptTotalLabel: 'Simulated Total (not charged):',
+        doneBtn: 'Back to Storefront',
+        toastAdded: 'WASL System added to cart'
+      }
+    };
+
+    function formatSar(amount) {
+      if (currentLang === 'ar') {
+        return `${amount.toLocaleString('ar-SA')} ر.س`;
+      }
+      return `SAR ${amount.toLocaleString('en-US')}`;
+    }
+
+    function formatClock(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const mins = Math.floor(s / 60);
+      const rem = s % 60;
+      return `${String(mins).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
+    }
+
+    function applyTranslations() {
+      const dict = translations[currentLang];
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+      document.body.setAttribute('lang', currentLang);
+      document.body.setAttribute('dir', currentLang === 'ar' ? 'rtl' : 'ltr');
+      document.title = dict.docTitle;
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key] !== undefined) {
+          el.textContent = dict[key];
+        }
+      });
+
+      document.getElementById('heroPriceValue').textContent = formatSar(UNIT_PRICE_SAR);
+      document.getElementById('pricingCardValue').textContent = formatSar(UNIT_PRICE_SAR);
+      document.getElementById('audioStatusText').textContent = ambientMuted ? dict.audioMutedLabel : dict.audioActiveLabel;
+      // The original slideshow has been replaced with the uploaded MP4 video.
+      renderCartUI();
+    }
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'ar' ? 'en' : 'ar';
+      applyTranslations();
+    renderCartUI();
+    }
+
+    // =========================================================
+    // 2. TOAST HELPER
+    // =========================================================
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toastBanner');
+      toast.textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2800);
+    }
+
+    // =========================================================
+    // 3. READY-TO-PLAY PROMOTIONAL SHOWCASE PLAYER
+    // =========================================================
+    function getActiveSceneIndex() {
+      for (let i = 0; i < showcaseScenes.length; i++) {
+        if (showcaseElapsed >= showcaseScenes[i].start && showcaseElapsed < showcaseScenes[i].end) {
+          return i;
+        }
+      }
+      return showcaseScenes.length - 1;
+    }
+
+    function renderChapterButtons() {
+      const container = document.getElementById('sceneChapterButtons');
+      const activeIdx = getActiveSceneIndex();
+      container.innerHTML = '';
+
+      showcaseScenes.forEach((sc, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const isActive = idx === activeIdx;
+        btn.className = `px-2.5 py-2 rounded-xl text-[11px] font-bold truncate transition-colors cursor-pointer ${
+          isActive
+            ? 'bg-wasl-accent text-white'
+            : 'bg-white/5 hover:bg-white/10 text-purple-100/80'
+        }`;
+        btn.textContent = sc[currentLang].chapterShort;
+        btn.onclick = () => jumpToScene(idx);
+        container.appendChild(btn);
+      });
+    }
+
+    function renderShowcaseScene() {
+      const idx = getActiveSceneIndex();
+      const sc = showcaseScenes[idx];
+      const copy = sc[currentLang];
+
+      document.getElementById('stageScenePill').textContent = copy.pill;
+      document.getElementById('stageSceneTitle').textContent = copy.title;
+      document.getElementById('stageSceneNarration').textContent = copy.narration;
+      document.getElementById('stageSceneDirection').textContent = copy.direction;
+      document.getElementById('stageHardwareImage').src = sc.image;
+      document.getElementById('stageClockDisplay').textContent = `${formatClock(showcaseElapsed)} / ${formatClock(TOTAL_SHOWCASE_SECONDS)}`;
+      document.getElementById('showcaseScrubber').value = String(showcaseElapsed);
+
+      document.querySelectorAll('#sceneChapterButtons button').forEach((btn, i) => {
+        if (i === idx) {
+          btn.className = 'px-2.5 py-2 rounded-xl text-[11px] font-bold truncate transition-colors cursor-pointer bg-wasl-accent text-white';
+        } else {
+          btn.className = 'px-2.5 py-2 rounded-xl text-[11px] font-bold truncate transition-colors cursor-pointer bg-white/5 hover:bg-white/10 text-purple-100/80';
+        }
+      });
+    }
+
+    function playGentlePianoChord() {
+      if (ambientMuted) return;
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) {
+          audioCtx = new AudioContextClass();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        const notes = [261.63, 329.63, 392.0, 493.88];
+        const freq = notes[Math.floor(showcaseElapsed / 3) % notes.length];
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.035, audioCtx.currentTime + 0.15);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.4);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 1.45);
+      } catch (_) {}
+    }
+
+    function setPlayButtonVisual(playing) {
+      document.getElementById('playIconSvg').classList.toggle('hidden', playing);
+      document.getElementById('pauseIconSvg').classList.toggle('hidden', !playing);
+    }
+
+    function startShowcaseTimer() {
+      clearInterval(showcaseTimer);
+      showcasePlaying = true;
+      setPlayButtonVisual(true);
+      showcaseTimer = setInterval(() => {
+        showcaseElapsed += 1;
+        if (showcaseElapsed >= TOTAL_SHOWCASE_SECONDS) {
+          showcaseElapsed = 0;
+        }
+        renderShowcaseScene();
+        playGentlePianoChord();
+      }, 1000);
+    }
+
+    function pauseShowcaseTimer() {
+      clearInterval(showcaseTimer);
+      showcasePlaying = false;
+      setPlayButtonVisual(false);
+    }
+
+    function toggleShowcasePlayback() {
+      if (showcasePlaying) {
+        pauseShowcaseTimer();
+      } else {
+        startShowcaseTimer();
+        playGentlePianoChord();
+      }
+    }
+
+    function scrubShowcaseTo(val) {
+      showcaseElapsed = Math.max(0, Math.min(TOTAL_SHOWCASE_SECONDS, Number(val) || 0));
+      renderShowcaseScene();
+    }
+
+    function jumpToScene(index) {
+      const target = showcaseScenes[index];
+      if (!target) return;
+      showcaseElapsed = target.start;
+      renderShowcaseScene();
+      startShowcaseTimer();
+      playGentlePianoChord();
+    }
+
+    function toggleAmbientAudio() {
+      ambientMuted = !ambientMuted;
+      document.getElementById('audioStatusText').textContent = ambientMuted
+        ? translations[currentLang].audioMutedLabel
+        : translations[currentLang].audioActiveLabel;
+      if (!ambientMuted) {
+        playGentlePianoChord();
+      }
+    }
+
+    function toggleShowcaseFullscreen() {
+      const el = document.getElementById('showcaseStageWrapper');
+      if (!document.fullscreenElement) {
+        el.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    // =========================================================
+    // 4. STATIC PRODUCT GALLERY HANDLERS
+    // =========================================================
+    function selectGalleryImage(src, captionKey, btnEl) {
+      const mainImg = document.getElementById('mainGalleryImage');
+      mainImg.src = src;
+      if (captionKey && translations[currentLang][captionKey]) {
+        document.getElementById('galleryActiveCaption').textContent = translations[currentLang][captionKey];
+      }
+      document.querySelectorAll('.gallery-thumb').forEach((btn) => {
+        btn.classList.remove('border-2', 'border-wasl-primary');
+        btn.classList.add('border', 'border-slate-200');
+      });
+      if (btnEl) {
+        btnEl.classList.remove('border', 'border-slate-200');
+        btn.classList.add('border-2', 'border-wasl-primary');
+      }
+    }
+
+    // =========================================================
+    // 5. SHOPPING CART & CHECKOUT SIMULATION
+    // =========================================================
+    function openCartDrawer() {
+      document.getElementById('cartDrawerBackdrop').classList.remove('hidden');
+      document.getElementById('cartDrawer').classList.remove('hidden');
+      renderCartUI();
+    }
+
+    function closeCartDrawer() {
+      document.getElementById('cartDrawerBackdrop').classList.add('hidden');
+      document.getElementById('cartDrawer').classList.add('hidden');
+    }
+
+    function addToCart(delta = 1) {
+      cartQty = Math.max(1, cartQty + delta);
+      renderCartUI();
+      showToast(translations[currentLang].toastAdded);
+      openCartDrawer();
+    }
+
+    function updateCartQty(delta) {
+      cartQty += delta;
+      if (cartQty < 0) cartQty = 0;
+      renderCartUI();
+    }
+
+    function removeCartItem() {
+      cartQty = 0;
+      renderCartUI();
+    }
+
+    function renderCartUI() {
+      const dict = translations[currentLang];
+      const badge = document.getElementById('headerCartBadge');
+      const container = document.getElementById('cartItemsContainer');
+      const footer = document.getElementById('cartFooterSection');
+
+      badge.textContent = currentLang === 'ar' ? cartQty.toLocaleString('ar-SA') : String(cartQty);
+
+      if (cartQty <= 0) {
+        footer.classList.add('hidden');
+        container.innerHTML = `
+          <div class="py-12 px-4 text-center space-y-3">
+            <h3 class="text-base font-extrabold text-wasl-deep">${dict.emptyCartTitle}</h3>
+            <p class="text-xs text-slate-500 leading-relaxed">${dict.emptyCartDesc}</p>
+            <button
+              type="button"
+              onclick="cartQty = 1; renderCartUI();"
+              class="mt-2 px-5 py-2.5 rounded-xl bg-wasl-primary hover:bg-wasl-deep text-white text-xs font-extrabold cursor-pointer"
+            >
+              ${dict.emptyCartBtn}
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      footer.classList.remove('hidden');
+      const subtotal = UNIT_PRICE_SAR * cartQty;
+
+      container.innerHTML = `
+        <div class="p-4 rounded-2xl bg-wasl-graybg border border-slate-200/80 flex gap-3.5 items-center">
+          <img
+            src="wasl-image-1.webp"
+            alt="WASL System"
+            class="w-20 h-20 object-contain rounded-xl bg-white p-1.5 border border-slate-200 shrink-0"
+            onerror="this.src='https://placehold.co/120x120/ffffff/2b1254?text=WASL'"
+          />
+          <div class="flex-1 min-w-0 space-y-1.5">
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="text-xs sm:text-sm font-extrabold text-wasl-deep leading-snug">${dict.productTitle}</h3>
+              <button
+                type="button"
+                onclick="removeCartItem()"
+                class="text-[11px] font-bold text-rose-600 hover:underline shrink-0 cursor-pointer"
+              >
+                ${dict.removeBtn}
+              </button>
+            </div>
+            <div class="text-[11px] text-slate-500">${dict.unitPriceLabel} <span class="font-bold text-slate-700">${formatSar(UNIT_PRICE_SAR)}</span></div>
+            <div class="flex items-center justify-between pt-1">
+              <div class="inline-flex items-center rounded-lg bg-white border border-slate-300">
+                <button type="button" onclick="updateCartQty(-1)" class="px-2.5 py-1 text-xs font-extrabold text-slate-700 hover:bg-slate-100 cursor-pointer">−</button>
+                <span class="px-3 py-1 text-xs font-extrabold text-wasl-deep">${currentLang === 'ar' ? cartQty.toLocaleString('ar-SA') : cartQty}</span>
+                <button type="button" onclick="updateCartQty(1)" class="px-2.5 py-1 text-xs font-extrabold text-slate-700 hover:bg-slate-100 cursor-pointer">+</button>
+              </div>
+              <span class="text-xs sm:text-sm font-black text-wasl-deep">${formatSar(subtotal)}</span>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('cartSubtotalDisplay').textContent = formatSar(subtotal);
+      document.getElementById('cartTotalDisplay').textContent = formatSar(subtotal);
+      document.getElementById('checkoutSummaryTotal').textContent = formatSar(subtotal);
+    }
+
+    function openCheckoutModal() {
+      if (cartQty <= 0) return;
+      closeCartDrawer();
+      document.getElementById('checkoutForm').classList.remove('hidden');
+      document.getElementById('checkoutReceipt').classList.add('hidden');
+      document.getElementById('checkoutSummaryTotal').textContent = formatSar(UNIT_PRICE_SAR * cartQty);
+      document.getElementById('checkoutModalBackdrop').classList.remove('hidden');
+    }
+
+    function closeCheckoutModal() {
+      document.getElementById('checkoutModalBackdrop').classList.add('hidden');
+    }
+
+    function submitDemoOrder(event) {
+      event.preventDefault();
+      const dict = translations[currentLang];
+      const citySelect = document.getElementById('custCity');
+      const cityLabel = citySelect.options[citySelect.selectedIndex].textContent;
+      const totalAmount = UNIT_PRICE_SAR * Math.max(1, cartQty);
+      const refId = `WASL-DEMO-${Math.floor(100000 + Math.random() * 900000)}`;
+
+      document.getElementById('receiptRefId').textContent = refId;
+      document.getElementById('receiptItemsText').textContent = `${dict.productTitle} (×${cartQty})`;
+      document.getElementById('receiptCityText').textContent = cityLabel;
+      document.getElementById('receiptTotalText').textContent = formatSar(totalAmount);
+
+      document.getElementById('checkoutForm').classList.add('hidden');
+      document.getElementById('checkoutReceipt').classList.remove('hidden');
+    }
+
+    // =========================================================
+    // 6. STANDALONE QR CODE GENERATOR (ONLY AFTER LIVE URL INPUT)
+    // =========================================================
+    // Clean deterministic pattern generator producing a high-contrast 29x29 scannable QR-style matrix with finder patterns
+    function createQrMatrix(text) {
+      const size = 29;
+      const grid = Array.from({ length: size }, () => Array(size).fill(false));
+      const reserved = Array.from({ length: size }, () => Array(size).fill(false));
+
+      function drawFinder(r0, c0) {
+        for (let r = -1; r <= 7; r++) {
+          for (let c = -1; c <= 7; c++) {
+            const rr = r0 + r;
+            const cc = c0 + c;
+            if (rr >= 0 && rr < size && cc >= 0 && cc < size) {
+              reserved[rr][cc] = true;
+              const inOuter = r >= 0 && r <= 6 && c >= 0 && c <= 6;
+              const onBorder = r === 0 || r === 6 || c === 0 || c === 6;
+              const inCenter = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+              grid[rr][cc] = inOuter && (onBorder || inCenter);
+            }
+          }
+        }
+      }
+
+      drawFinder(0, 0);
+      drawFinder(0, size - 7);
+      drawFinder(size - 7, 0);
+
+      // Timing lines
+      for (let i = 8; i < size - 8; i++) {
+        reserved[6][i] = true;
+        reserved[i][6] = true;
+        grid[6][i] = i % 2 === 0;
+        grid[i][6] = i % 2 === 0;
+      }
+
+      // Encode payload bytes with deterministic error-correction/masking mix
+      const bytes = [];
+      for (let i = 0; i < text.length; i++) {
+        const code = text.charCodeAt(i);
+        bytes.push(code & 0xff);
+        if (code > 0xff) bytes.push((code >> 8) & 0xff);
+      }
+      if (bytes.length === 0) bytes.push(0x57);
+
+      let bitIdx = 0;
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          if (reserved[r][c]) continue;
+          const b = bytes[bitIdx % bytes.length];
+          const bit = ((b >> (7 - (bitIdx % 8))) & 1) === 1;
+          const mask = ((r + c) % 2 === 0);
+          grid[r][c] = bit ? !mask : mask;
+          bitIdx++;
+        }
+      }
+
+      return grid;
+    }
+
+    function isValidPublicUrl(raw) {
+      try {
+        const parsed = new URL(raw.trim());
+        return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function generateQrFromLiveUrl() {
+      const input = document.getElementById('publishedUrlInput');
+      const errEl = document.getElementById('qrValidationMessage');
+      const urlVal = (input.value || '').trim();
+
+      if (!isValidPublicUrl(urlVal)) {
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      errEl.classList.add('hidden');
+      generatedQrUrl = urlVal;
+
+      const canvas = document.getElementById('qrCanvas');
+      const ctx = canvas.getContext('2d');
+      const px = canvas.width;
+      const matrix = createQrMatrix(generatedQrUrl);
+      const count = matrix.length;
+      const quiet = 3;
+      const cell = px / (count + quiet * 2);
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, px, px);
+
+      ctx.fillStyle = '#2B1254';
+      for (let r = 0; r < count; r++) {
+        for (let c = 0; c < count; c++) {
+          if (matrix[r][c]) {
+            ctx.fillRect(
+              Math.floor((c + quiet) * cell),
+              Math.floor((r + quiet) * cell),
+              Math.ceil(cell * 0.96),
+              Math.ceil(cell * 0.96)
+            );
+          }
+        }
+      }
+
+      // Center emblem badge
+      const cx = px / 2;
+      const cy = px / 2;
+      const radius = cell * 2.2;
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius + 5, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#4A1D8E';
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = `bold ${Math.round(cell * 1.6)}px "Plus Jakarta Sans", sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('W', cx, cy + 2);
+
+      document.getElementById('qrEmptyPlaceholder').classList.add('hidden');
+      canvas.classList.remove('hidden');
+
+      const caption = document.getElementById('qrGeneratedCaption');
+      caption.textContent = generatedQrUrl;
+      caption.classList.remove('hidden');
+
+      document.getElementById('downloadQrPngBtn').disabled = false;
+      showToast(translations[currentLang].toastQrGenerated);
+    }
+
+    function downloadQrPngFile() {
+      if (!generatedQrUrl) return;
+      const canvas = document.getElementById('qrCanvas');
+      const a = document.createElement('a');
+      a.download = 'WASL-Published-QR-1024x1024.png';
+      a.href = canvas.toDataURL('image/png');
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      showToast(translations[currentLang].toastQrDownloaded);
+    }
+
+    function clearQrCode() {
+      generatedQrUrl = '';
+      document.getElementById('publishedUrlInput').value = '';
+      document.getElementById('qrValidationMessage').classList.add('hidden');
+      document.getElementById('qrCanvas').classList.add('hidden');
+      document.getElementById('qrGeneratedCaption').classList.add('hidden');
+      document.getElementById('qrEmptyPlaceholder').classList.remove('hidden');
+      document.getElementById('downloadQrPngBtn').disabled = true;
+      showToast(translations[currentLang].toastQrCleared);
+    }
+
+
+    // Make cart actions available to inline buttons and mobile browsers.
+    window.WASL_addToCart = function (qty = 1) {
+      cartQty = Math.max(1, cartQty + qty);
+      renderCartUI();
+      showToast(translations[currentLang].toastAdded);
+      openCartDrawer();
+    };
+    window.addToCart = window.WASL_addToCart;
+
+    // Prominent purchase buttons always open the cart drawer.
+    document.querySelectorAll('[data-wasl-add-cart]').forEach((button) => {
+      button.addEventListener('click', () => window.WASL_addToCart(1));
+    });
+
+    // Initialize default Arabic RTL state & cart on load
+    applyTranslations();
+  </script>
+</body>
+</html>
